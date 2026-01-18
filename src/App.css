@@ -1,0 +1,160 @@
+body {
+  font-family: Arial;
+  background:#f5f5f5;
+}
+
+/* HEADER */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 50px;
+  background: gray;       /* matches your website theme */
+  color: black;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;              /* space between logo and text */
+}
+
+.logo {
+  width: 50px;             /* adjust size as needed */
+  height: 50px;
+  object-fit: contain;
+}
+
+.header h1 {
+  font-size: 28px;
+  margin: 0;
+  font-weight: bold;
+}
+
+.header nav a {
+  color: black;
+  text-decoration: none;
+  margin-left: 25px;
+  font-size: 18px;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.header nav a:hover {
+  color: #ff0080;          /* matches your theme hover */
+  transform: translateY(-2px);
+}
+
+
+/* FOOTER */
+.footer {
+  background:peachpuff;
+  color:white;
+  text-align:center;
+  padding:15px;
+}
+
+.advanced-footer {
+background:peachpuff;
+color: black;
+padding:40px;
+}
+.footer-cols { display:flex; justify-content:space-between; }
+.price-filter {
+  background: white;            /* white background */
+  padding: 30px;
+  margin: 40px auto;
+  border-radius: 12px;          /* smooth corners */
+  width: 90%;
+  max-width: 1100px;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.price-filter h3 {
+  margin-bottom: 20px;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+/* BUTTON CONTAINER */
+.price-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;      /* center align */
+  gap: 15px;
+}
+
+/* BIG BUTTONS */
+.price-buttons button {
+  background: #ff0080;
+  color: white;
+  border: none;
+  padding: 14px 26px;           /* bigger buttons */
+  font-size: 15px;
+  border-radius: 25px;          /* pill shape */
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+/* HOVER EFFECT */
+.price-buttons button:hover {
+  background: #e60073;
+  transform: translateY(-2px);
+}
+.category {
+  padding: 50px 30px;
+  background: #ffffff;
+  margin-bottom: 40px;
+  border-radius: 20px;
+}
+
+/* ⭐ STYLISH HEADING */
+.category h2 {
+  text-align: center;              /* center */
+  font-size: 32px;                 /* big */
+  font-weight: bold;
+  margin-bottom: 35px;
+  padding: 12px 30px;
+  display: inline-block;
+  background: peachpuff;           /* same theme */
+  border-radius: 30px;             /* rounded */
+  color: #000;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+/* heading ko center lane ke liye */
+.category h2 {
+  display: table;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px,1fr));
+  gap: 20px;
+}
+
+.product-card {
+  background: #f9f9f9;
+  padding: 15px;
+  border-radius: 10px;
+  text-align: center;
+  transition: 0.3s;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+}
+
+.product-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: contain;
+  margin-bottom: 10px;
+}

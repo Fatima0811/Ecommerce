@@ -1,0 +1,29 @@
+.category-section {
+  padding: 20px;
+  text-align: center; /* center everything */
+}
+
+.category-title {
+  display: inline-block;      /* for border and padding */
+  padding: 10px 20px;         /* space around text */
+  font-size: 26px;
+  font-weight: 600;
+  color: #333;
+  background-color: #f0f0f0;  /* light gray background */
+  border-radius: 12px;        /* rounded corners */
+  transition: all 0.3s ease;  /* smooth hover effect */
+  cursor: default;
+}
+
+.category-title:hover {
+  background-color: grey;  /* orange background on hover */
+  color: white;               /* text turns white */
+  transform: scale(1.05);     /* slight zoom effect */
+}
+
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  margin-top: 20px;
+}
