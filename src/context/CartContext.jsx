@@ -48,13 +48,46 @@ export const CartProvider = ({ children }) => {
     setCartItems(cartItems.filter(item => item.id !== id));
   };
 
-  // WISHLIST (same as before)
   const addToWishlist = (product) => {
-    if (!wishlistItems.find(item => item.id === product.id)) {
-      setWishlistItems([...wishlistItems, product]);
-    }
-  };
+  const existing = wishlistItems.find(item => item.id === product.id);
 
+  if (existing) {
+    setWishlistItems(
+      wishlistItems.map(item =>
+        item.id === product.id
+          ? { ...item, quantity: item.quantity + 1 }
+          : item
+      )
+    );
+  } else {
+    setWishlistItems([...wishlistItems, { ...product, quantity: 1 }]);
+  }
+};
+
+// INCREASE WISHLIST QTY
+const increaseWishlistQty = (id) => {
+  setWishlistItems(
+    wishlistItems.map(item =>
+      item.id === id ? { ...item, quantity: item.quantity + 1 } : item
+    )
+  );
+};
+
+// DECREASE WISHLIST QTY
+const decreaseWishlistQty = (id) => {
+  setWishlistItems(
+    wishlistItems.map(item =>
+      item.id === id && item.quantity > 1
+        ? { ...item, quantity: item.quantity - 1 }
+        : item
+    )
+  );
+};
+  const removeFromWishlist = (id) => {
+  setWishlistItems(wishlistItems.filter(item => item.id !== id));
+};
+
+  
   return (
     <CartContext.Provider
       value={{
@@ -64,10 +97,15 @@ export const CartProvider = ({ children }) => {
         addToWishlist,
         increaseQty,
         decreaseQty,
-        removeFromCart
+        removeFromCart,
+         removeFromWishlist,
+    increaseWishlistQty,
+    decreaseWishlistQty,
       }}
     >
       {children}
     </CartContext.Provider>
   );
 };
+
+export default CartProvider;
