@@ -1,6 +1,6 @@
 import { useContext } from "react";
 import { CartContext } from "../context/CartContext";
-import "./Cart.css";
+import "./Cart.css"; // reuse Cart CSS
 
 function Wishlist() {
   const {
@@ -10,6 +10,7 @@ function Wishlist() {
     removeFromWishlist
   } = useContext(CartContext);
 
+  // Total price calculation
   const totalPrice = wishlistItems.reduce(
     (sum, item) => sum + item.price * item.quantity,
     0
@@ -18,7 +19,7 @@ function Wishlist() {
   return (
     <div className="cart-page">
 
-      {/* LEFT SIDE */}
+      {/* LEFT SIDE - Wishlist Items */}
       <div className="cart-items">
         <h1>Wishlist</h1>
 
@@ -33,6 +34,7 @@ function Wishlist() {
                 <h4>{item.name}</h4>
                 <p>Rs {item.price.toLocaleString()}</p>
 
+                {/* Quantity Controls */}
                 <div className="qty-box">
                   <button onClick={() => decreaseWishlistQty(item.id)}>-</button>
                   <span>{item.quantity}</span>
@@ -51,7 +53,7 @@ function Wishlist() {
         )}
       </div>
 
-      {/* RIGHT SIDE */}
+      {/* RIGHT SIDE - Wishlist Summary */}
       <div className="cart-summary">
         <h2>Wishlist Summary</h2>
 

@@ -64,7 +64,6 @@ export const CartProvider = ({ children }) => {
   }
 };
 
-// INCREASE WISHLIST QTY
 const increaseWishlistQty = (id) => {
   setWishlistItems(
     wishlistItems.map(item =>
@@ -73,7 +72,6 @@ const increaseWishlistQty = (id) => {
   );
 };
 
-// DECREASE WISHLIST QTY
 const decreaseWishlistQty = (id) => {
   setWishlistItems(
     wishlistItems.map(item =>
